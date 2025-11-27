@@ -39,5 +39,6 @@ export interface FilterOptions {
   type?: string;
   subject?: string;
   category?: string;
+  difficulty?: string;
   search?: string;
 }

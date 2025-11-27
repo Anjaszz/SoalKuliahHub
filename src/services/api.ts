@@ -1,7 +1,7 @@
 import axios from 'axios';
 import type { Post, FilterOptions } from '../types/index';
 
-const API_URL = import.meta.env.VITE_API_URL || 'https://soal-kuliah-hub-backend.vercel.app';
+const API_URL = import.meta.env.VITE_API_URL || 'https://soal-kuliah-hub-backend.vercel.app/api';
 
 const api = axios.create({
   baseURL: API_URL,
