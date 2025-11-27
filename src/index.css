@@ -1,0 +1,337 @@
+/* Retro / Vintage Theme */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Playfair+Display:wght@400;700;900&display=swap');
+
+:root {
+  /* Retro Colors - Warm & Vintage */
+  --bg-primary: #f4e8d0;
+  --bg-secondary: #e8d5b7;
+  --bg-paper: #faf7f0;
+  --bg-dark: #3d2f1f;
+
+  --text-primary: #2c1810;
+  --text-secondary: #5a4a3a;
+  --text-muted: #8b7355;
+  --text-light: #f4e8d0;
+
+  /* Retro Accent Colors */
+  --accent-primary: #d4764c;
+  --accent-secondary: #b85c38;
+  --accent-rust: #a8483f;
+  --accent-olive: #8b956d;
+  --accent-teal: #4a7c7e;
+  --accent-mustard: #d9a441;
+
+  /* Semantic Colors */
+  --color-success: #6b8e4e;
+  --color-warning: #d9a441;
+  --color-danger: #a8483f;
+  --color-info: #4a7c7e;
+
+  /* Borders & Shadows */
+  --border-width: 3px;
+  --border-color: #3d2f1f;
+  --shadow-small: 4px 4px 0 rgba(61, 47, 31, 0.3);
+  --shadow-medium: 6px 6px 0 rgba(61, 47, 31, 0.4);
+  --shadow-large: 8px 8px 0 rgba(61, 47, 31, 0.5);
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Libre Baskerville', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  font-family: var(--font-body);
+  line-height: 1.7;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(61, 47, 31, 0.02) 2px,
+      rgba(61, 47, 31, 0.02) 4px
+    );
+}
+
+/* Retro Card Style */
+.retro-card {
+  background: var(--bg-paper);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-medium);
+  padding: 2rem;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.retro-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-primary) 10px,
+    var(--accent-secondary) 10px,
+    var(--accent-secondary) 20px
+  );
+}
+
+.retro-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-large);
+}
+
+/* Retro Button Style */
+.retro-button {
+  background: var(--bg-paper);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-small);
+  padding: 0.75rem 1.5rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.retro-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(61, 47, 31, 0.4);
+}
+
+.retro-button:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 rgba(61, 47, 31, 0.3);
+}
+
+.retro-button-primary {
+  background: var(--accent-primary);
+  color: var(--text-light);
+  border-color: var(--accent-secondary);
+}
+
+.retro-button-primary:hover {
+  background: var(--accent-secondary);
+}
+
+.retro-button-danger {
+  background: var(--accent-rust);
+  color: var(--text-light);
+  border-color: #8b3630;
+}
+
+.retro-input {
+  background: var(--bg-paper);
+  border: var(--border-width) solid var(--border-color);
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: var(--font-mono);
+  width: 100%;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.retro-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(212, 118, 76, 0.2);
+}
+
+.retro-input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Retro Badge/Tag */
+.retro-badge {
+  display: inline-block;
+  background: var(--accent-mustard);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 2px 2px 0 rgba(61, 47, 31, 0.3);
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Scrollbar Retro Style */
+::-webkit-scrollbar {
+  width: 14px;
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border: 2px solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2.25rem;
+  margin-bottom: 0.875rem;
+}
+
+h3 {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--accent-rust);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+a:hover {
+  color: var(--accent-primary);
+  text-decoration-thickness: 3px;
+}
+
+/* Utility Classes */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+.p-1 { padding: 0.5rem; }
+.p-2 { padding: 1rem; }
+.p-3 { padding: 1.5rem; }
+.p-4 { padding: 2rem; }
+
+/* Vintage Decorative Elements */
+.vintage-divider {
+  height: 3px;
+  background: var(--border-color);
+  margin: 2rem 0;
+  position: relative;
+}
+
+.vintage-divider::before {
+  content: '◆';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-primary);
+  color: var(--accent-primary);
+  padding: 0 1rem;
+  font-size: 1.5rem;
+}
+
+/* Retro Paper Texture Effect */
+.paper-texture {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Loading Animation - Retro Style */
+@keyframes retro-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading {
+  animation: retro-pulse 1.5s ease-in-out infinite;
+}
